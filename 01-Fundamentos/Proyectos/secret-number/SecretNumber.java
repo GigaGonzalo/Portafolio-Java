@@ -40,28 +40,28 @@ public class SecretNumber{
     public static void playSecretNumber(){
 
         boolean is_end = false;
-        int attemps = 5;
-        int act_attemp = 0;
+        int attempts = 5;
+        int act_attempt = 0;
         int number;
         int magic_number = (int)(Math.random()*100);
 
         System.out.println(magic_number);
 
-        System.out.println("You have 5 attemps to guess the secret number");
+        System.out.println("You have 5 attempts to guess the secret number");
         System.out.println("Good Luck!");
 
         do{
-            System.out.println("Attemp " + (act_attemp+1));
+            System.out.println("Attempt " + (act_attempt +1));
             System.out.print("Enter your number : ");
             number = scan.nextInt();
 
             if(number < magic_number){
                 System.out.println("Too low");
-                act_attemp++;
+                act_attempt++;
             }
             if (number > magic_number) {
                 System.out.println("Too high");
-                act_attemp++;
+                act_attempt++;
             }
 
             if(number == magic_number){
@@ -69,7 +69,7 @@ public class SecretNumber{
                 is_end = true;
 
             }
-            if(act_attemp == attemps){
+            if(act_attempt == attempts){
                 System.out.println("FAILED! Try again!");
                 is_end= true;
             }
