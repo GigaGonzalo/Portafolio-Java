@@ -1,5 +1,4 @@
 import java.util.Scanner;
-import java.lang.Math;
 
 public class SecretNumber{
 
@@ -43,17 +42,18 @@ public class SecretNumber{
         int attempts = 5;
         int act_attempt = 0;
         int number;
-        int magic_number = (int)(Math.random()*100);
+        int magic_number = (int)(Math.random()*100) + 1 ;
 
         System.out.println(magic_number);
 
-        System.out.println("You have 5 attempts to guess the secret number");
+        System.out.println("You have 5 attempts to guess the secret number between 0 - 100");
         System.out.println("Good Luck!");
 
         do{
             System.out.println("Attempt " + (act_attempt +1));
             System.out.print("Enter your number : ");
             number = scan.nextInt();
+            scan.nextLine();
 
             if(number < magic_number){
                 System.out.println("Too low");
@@ -69,12 +69,15 @@ public class SecretNumber{
                 is_end = true;
 
             }
-            if(act_attempt == attempts){
+            if(act_attempt > (attempts-1)){
                 System.out.println("FAILED! Try again!");
                 is_end= true;
             }
 
         }while(!is_end);
+
+        System.out.println("Press Enter to return to the menu");
+        scan.nextLine();
 
     }
 
