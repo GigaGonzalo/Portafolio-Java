@@ -78,7 +78,7 @@ public class SpendControl {
 
         for(float costDay : weeklyExpenses){
 
-            totalCosts =+ costDay;
+            totalCosts += costDay;
 
         }
 
