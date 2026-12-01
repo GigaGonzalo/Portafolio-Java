@@ -4,7 +4,7 @@ public class atm {
 
     public static double balance = 1980.50;
     public static String nameUser = "Juan Perez";
-    public static double[] recordSession;
+    public static String[] recordSession = new String[10];
 
     public static Scanner scan = new Scanner(System.in);
 
@@ -43,7 +43,7 @@ public class atm {
                     depositBalance();
                     break;
                 case 3:
-                    //consultRecordSession();
+                    consultRecordSession();
                     break;
                 case 0:
                     System.out.println("Exiting...");
@@ -79,6 +79,9 @@ public class atm {
         if(verifyBalance(amnt)){
 
             balance -= amnt;
+
+            addMovementSession(amnt, "-");
+
             System.out.println("Transfer Completed!");
             System.out.println("Your new balance is " + balance);
 
@@ -102,11 +105,45 @@ public class atm {
         scan.nextLine();
 
         balance += amnt;
+
+        addMovementSession(amnt, "+");
+
         System.out.println("Deposit Completed!");
         System.out.println("Your new balance is " + balance);
 
         System.out.println("Press Enter to return to main menu");
         scan.nextLine();
+    }
+
+    public static void consultRecordSession(){
+
+        System.out.println("Movement of session");
+
+        for(String mov : recordSession){
+
+            if(mov != null) {
+                if (mov.startsWith("+")) {
+                    System.out.println("Deposit for " + mov.replace('+', '$'));
+                } else {
+                    System.out.println("Transfer for " + mov.replace('-', '$'));
+                }
+            }
+        }
+
+        System.out.println("Press Enter to return to main menu");
+        scan.nextLine();
+
+    }
+
+    public static void addMovementSession(double amount, String operator){
+
+        for(int i = 0;i <recordSession.length;i++){
+            if(recordSession[i]==null){
+                recordSession[i] = operator  + amount;
+                break;
+            }
+
+        }
     }
 
 
