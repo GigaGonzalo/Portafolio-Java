@@ -10,7 +10,7 @@ public class atm {
 
     public static void main(String[] args){
 
-
+        mainMenu();
 
     }
 
@@ -38,16 +38,21 @@ public class atm {
 
                 case 1:
                     transferBalance();
+                    break;
                 case 2:
                     depositBalance();
-
+                    break;
                 case 3:
-                    consultRecordSession();
+                    //consultRecordSession();
+                    break;
                 case 0:
                     System.out.println("Exiting...");
                     scan.close();
+                    break;
 
                 default:
+                    System.out.println("Invalid Option!");
+                    break;
             }
 
         }while(opc != 0);
@@ -56,7 +61,7 @@ public class atm {
 
     public static boolean verifyBalance(double amnt){
 
-        if(amnt >= balance){
+        if(amnt <= balance){
             return true;
         }
         else{
@@ -86,8 +91,22 @@ public class atm {
             System.out.println("Amount more than the balance");
             System.out.println("Press Enter to return to main menu");
             scan.nextLine();
-            
+
         }
+    }
+
+    public static void depositBalance(){
+
+        System.out.print("Enter the amount : ");
+        double amnt = scan.nextDouble();
+        scan.nextLine();
+
+        balance += amnt;
+        System.out.println("Deposit Completed!");
+        System.out.println("Your new balance is " + balance);
+
+        System.out.println("Press Enter to return to main menu");
+        scan.nextLine();
     }
 
 
