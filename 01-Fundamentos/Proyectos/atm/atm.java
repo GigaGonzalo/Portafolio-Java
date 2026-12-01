@@ -60,13 +60,18 @@ public class atm {
     }
 
     public static boolean verifyBalance(double amnt){
-
-        if(amnt <= balance){
-            return true;
+        if(amnt > 0) {
+            if (amnt <= balance) {
+                return true;
+            } else {
+                return false;
+            }
         }
-        else{
-            return false;
-        }
+        System.out.println("Incorrect amount! Without negative numbers");
+        System.out.println("Press Enter to return to main menu");
+        scan.nextLine();
+        mainMenu();
+        return false;
 
     }
 
