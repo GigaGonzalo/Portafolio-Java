@@ -2,8 +2,8 @@ import java.util.Scanner;
 
 public class atm {
 
-    public static double balance = 1980.50;
-    public static String nameUser = "Juan Perez";
+    private static double balance = 1980.50;
+    private static String nameUser = "Juan Perez";
     public static String[] recordSession = new String[10];
 
     public static Scanner scan = new Scanner(System.in);
@@ -23,9 +23,9 @@ public class atm {
             System.out.println("---------ATM---------");
             System.out.println("Welcome back " + nameUser);
 
-            System.out.println("Your balance is " + balance);
+            System.out.println("Current balance: " + balance);
 
-            System.out.println("Choose a operation");
+            System.out.println("Choose an operation");
             System.out.println("1. Transfer");
             System.out.println("2. Deposit");
             System.out.println("3. Consult record of operations");
@@ -96,7 +96,7 @@ public class atm {
         }
         else{
 
-            System.out.println("Amount more than the balance");
+            System.out.println("Amount exceeds your current balance");
             System.out.println("Press Enter to return to main menu");
             scan.nextLine();
 
@@ -122,15 +122,15 @@ public class atm {
 
     public static void consultRecordSession(){
 
-        System.out.println("Movement of session");
+        System.out.println("Session Activity");
 
         for(String mov : recordSession){
 
             if(mov != null) {
                 if (mov.startsWith("+")) {
-                    System.out.println("Deposit for " + mov.replace('+', '$'));
+                    System.out.println("Deposit: " + mov.replace('+', '$'));
                 } else {
-                    System.out.println("Transfer for " + mov.replace('-', '$'));
+                    System.out.println("Transfer: " + mov.replace('-', '$'));
                 }
             }
         }
