@@ -71,9 +71,7 @@ public class atm {
         System.out.println("Incorrect amount! Without negative numbers");
         System.out.println("Press Enter to return to main menu");
         scan.nextLine();
-        mainMenu();
         return false;
-
     }
 
     public static void transferBalance(){
