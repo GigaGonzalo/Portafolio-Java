@@ -122,6 +122,8 @@ public class atm {
 
     public static void consultRecordSession(){
 
+        int nullCount = 0;
+
         System.out.println("Session Activity");
 
         for(String mov : recordSession){
@@ -133,6 +135,12 @@ public class atm {
                     System.out.println("Transfer: " + mov.replace('-', '$'));
                 }
             }
+            else{
+                nullCount++;
+            }
+        }
+        if(nullCount == recordSession.length){
+            System.out.println("Without movement in actual session");
         }
 
         System.out.println("Press Enter to return to main menu");
