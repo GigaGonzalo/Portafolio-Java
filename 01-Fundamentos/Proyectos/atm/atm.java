@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class atm {
@@ -150,13 +151,24 @@ public class atm {
 
     public static void addMovementSession(double amount, String operator){
 
+        int notNull = 0;
+
         for(int i = 0;i <recordSession.length;i++){
             if(recordSession[i]==null){
                 recordSession[i] = operator  + amount;
                 break;
             }
-
+            else {
+                notNull++;
+            }
         }
+        if(notNull == recordSession.length){
+            for(int i = 0; i < recordSession.length - 2; i++){
+                recordSession[recordSession.length-(i+1)] = recordSession[recordSession.length-(i+2)];
+            }
+            recordSession[0] = operator + amount;
+        }
+        System.out.println(Arrays.toString(recordSession));
     }
 
 
