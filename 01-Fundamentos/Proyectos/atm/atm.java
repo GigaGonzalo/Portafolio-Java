@@ -6,6 +6,8 @@ public class atm {
     public static String nameUser = "Juan Perez";
     public static double[] recordSession;
 
+    public static Scanner scan = new Scanner(System.in);
+
     public static void main(String[] args){
 
 
@@ -15,7 +17,6 @@ public class atm {
     public static void mainMenu(){
 
         int opc = 0;
-        Scanner scan = new Scanner(System.in);
 
         do{
 
@@ -35,10 +36,8 @@ public class atm {
 
             switch(opc){
 
-                opc = verifyBalance(opc);
-
                 case 1:
-                    tranferBalance();
+                    transferBalance();
                 case 2:
                     depositBalance();
 
@@ -53,7 +52,42 @@ public class atm {
 
         }while(opc != 0);
 
+    }
 
+    public static boolean verifyBalance(double amnt){
+
+        if(amnt >= balance){
+            return true;
+        }
+        else{
+            return false;
+        }
+
+    }
+
+    public static void transferBalance(){
+
+        System.out.print("Enter the amount : ");
+        double amnt = scan.nextDouble();
+        scan.nextLine();
+
+        if(verifyBalance(amnt)){
+
+            balance -= amnt;
+            System.out.println("Transfer Completed!");
+            System.out.println("Your new balance is " + balance);
+
+            System.out.println("Press Enter to return to main menu");
+            scan.nextLine();
+
+        }
+        else{
+
+            System.out.println("Amount more than the balance");
+            System.out.println("Press Enter to return to main menu");
+            scan.nextLine();
+            
+        }
     }
 
 
