@@ -9,7 +9,7 @@ public class SeatManager {
 
     public static void main(String[] args){
 
-
+        mainMenu();
 
     }
 
@@ -29,22 +29,43 @@ public class SeatManager {
 
             System.out.print("Choose an option ");
             opc =scan.nextInt();
+            scan.nextLine();
 
             switch(opc){
                 case 1:
-                    //viewMap();
+                    viewMap();
+                    break;
                 case 2:
                     //reserveSeat();
+                    break;
                 case 3:
                     //releaseSeat();
+                    break;
                 case 0:
-                    //System.out.println("Exiting...");
-                    //scan.close();
+                    System.out.println("Exiting...");
+                     scan.close();
                 default:
                     System.out.println("Invalid option!");
+                    break;
             }
 
         }while(opc != 0);
+    }
+
+    public static void viewMap(){
+        for(String[] row : seatMap){
+
+            for(int i = 0; i < row.length; i++){
+                if(row[i] != null){
+                    System.out.print("[" + row[i] + "]" + "  ");
+                } else if(row[i]==null){
+                    row[i] = "O";
+                    System.out.print("[" + row[i] + "]" + "  ");
+                }
+            }
+            System.out.println();
+        }
+        scan.nextLine();
     }
 
 }
