@@ -1,4 +1,5 @@
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class SeatManager {
@@ -19,12 +20,17 @@ public class SeatManager {
 
         do{
             System.out.println("Seat Manager");
-            System.out.println("Walcome Employee " + IDEmployee);
+            System.out.println("Welcome Employee " + IDEmployee);
             System.out.println("Managing the hall " + hall);
 
-            System.out.println("1. View Seat Map");
-            System.out.println("2. Reserve seat");
-            System.out.println("3. Release seat");
+            System.out.println();
+
+            printMap();
+
+            System.out.println();
+
+            System.out.println("1. Reserve seat");
+            System.out.println("2. Release seat");
             System.out.println("0. Exit");
 
 
@@ -34,17 +40,15 @@ public class SeatManager {
 
             switch(opc){
                 case 1:
-                    viewMap();
+                    reserveSeat();
                     break;
                 case 2:
-                    //reserveSeat();
-                    break;
-                case 3:
                     //releaseSeat();
                     break;
                 case 0:
                     System.out.println("Exiting...");
                      scan.close();
+                     break;
                 default:
                     System.out.println("Invalid option!");
                     break;
@@ -53,7 +57,7 @@ public class SeatManager {
         }while(opc != 0);
     }
 
-    public static void viewMap(){
+    public static void printMap(){
 
         for(int i = 0; i<seatMap.length; i++){
 
@@ -80,7 +84,49 @@ public class SeatManager {
 
 
         }
+    }
+
+    public static void reserveSeat(){
+
+        printMap();
+
+        System.out.println("Enter position of seat to reserve (Example - A1):");
+        String pos = scan.nextLine();
+        pos = pos.toUpperCase().strip();
+
+        int[] pos_seat = findSeat(pos);
+
+        seatMap[pos_seat[0]][pos_seat[1]] = "X";
+
+        printMap();
+
+        System.out.println("Reserve seat correctly");
+        System.out.println("Press Enter to return to main menu");
         scan.nextLine();
+
+    }
+
+    public static int[] findSeat(String position){
+
+        char row = position.charAt(0);
+        int seat = Character.getNumericValue(position.charAt(1));
+
+        int[] pos_seat = {0,0};
+
+        for(int i = 0; i<setupMap.length;i++){
+
+            if(row == setupMap[i+1][0].strip().charAt(0)){
+                pos_seat[0] = i;
+                System.out.println(i);
+                break;
+            }
+
+        }
+
+        pos_seat[1] = seat;
+
+        return pos_seat;
+
     }
 
 }
