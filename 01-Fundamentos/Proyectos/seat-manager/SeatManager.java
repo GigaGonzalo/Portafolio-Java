@@ -1,5 +1,9 @@
+/*
 
-import java.util.Arrays;
+        Without "exceptions" in methods, clear console and probe limit case
+
+ */
+
 import java.util.Scanner;
 
 public class SeatManager {
@@ -43,7 +47,7 @@ public class SeatManager {
                     reserveSeat();
                     break;
                 case 2:
-                    //releaseSeat();
+                    releaseSeat();
                     break;
                 case 0:
                     System.out.println("Exiting...");
@@ -104,6 +108,25 @@ public class SeatManager {
         System.out.println("Press Enter to return to main menu");
         scan.nextLine();
 
+    }
+
+    public static void releaseSeat(){
+
+        printMap();
+
+        System.out.println("Enter position of seat to release (Example - A1):");
+        String pos = scan.nextLine();
+        pos = pos.toUpperCase().strip();
+
+        int[] pos_seat = findSeat(pos);
+
+        seatMap[pos_seat[0]][pos_seat[1]] = "0";
+
+        printMap();
+
+        System.out.println("Reserve seat correctly");
+        System.out.println("Press Enter to return to main menu");
+        scan.nextLine();
     }
 
     public static int[] findSeat(String position){
