@@ -4,6 +4,7 @@
 
  */
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class SeatManager {
@@ -146,8 +147,8 @@ public class SeatManager {
 
         }
 
-        pos_seat[1] = seat;
-
+        pos_seat[1] = seat - 1;
+        System.out.println(Arrays.toString(pos_seat));
         return pos_seat;
 
     }
