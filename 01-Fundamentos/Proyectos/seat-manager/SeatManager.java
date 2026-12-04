@@ -1,10 +1,3 @@
-/*
-
-        Without "exceptions" in methods, clear console and probe limit case
-
- */
-
-import java.util.Arrays;
 import java.util.Scanner;
 
 public class SeatManager {
@@ -87,7 +80,6 @@ public class SeatManager {
 
         System.out.println();
 
-
         }
     }
 
@@ -157,14 +149,12 @@ public class SeatManager {
 
             if(row == setupMap[i+1][0].strip().charAt(0)){
                 pos_seat[0] = i;
-                System.out.println(i);
                 break;
             }
 
         }
 
         pos_seat[1] = seat - 1;
-        System.out.println(Arrays.toString(pos_seat));
         return pos_seat;
 
     }
