@@ -19,7 +19,7 @@ public class SeatManager {
         do{
             System.out.println("Seat Manager");
             System.out.println("Welcome Employee " + IDEmployee);
-            System.out.println("Managing the hall " + hall);
+            System.out.println("Managing hall " + hall);
 
             System.out.println();
 
@@ -32,7 +32,7 @@ public class SeatManager {
             System.out.println("0. Exit");
 
 
-            System.out.print("Choose an option ");
+            System.out.print("Choose an option: ");
             opc =scan.nextInt();
             scan.nextLine();
 
@@ -87,27 +87,28 @@ public class SeatManager {
 
         printMap();
 
-        System.out.println("Enter position of seat to reserve (Example - A1):");
+        System.out.println("Enter the seat position to reserve (e.g., A1):");
         String pos = scan.nextLine();
         pos = pos.toUpperCase().strip();
 
         int[] pos_seat = findSeat(pos);
 
-        if(seatMap[pos_seat[0]][pos_seat[1]] != "X"){
+        if(!seatMap[pos_seat[0]][pos_seat[1]].equals("X")){
 
             seatMap[pos_seat[0]][pos_seat[1]] = "X";
 
             printMap();
 
-            System.out.println("Reserve seat correctly");
+            System.out.println("Seat reserve successfully");
             System.out.println("Press Enter to return to main menu");
             scan.nextLine();
-        } else if (seatMap[pos_seat[0]][pos_seat[1]] == "X") {
+        } else if (seatMap[pos_seat[0]][pos_seat[1]].equals("X")) {
 
-            System.out.println("Reserved seat! Select other seat");
+            System.out.println("Seat already reserved! Please choose another seat");
             System.out.println("Press Enter to return to main menu");
             scan.nextLine();
         }
+
 
     }
 
@@ -121,18 +122,18 @@ public class SeatManager {
 
         int[] pos_seat = findSeat(pos);
 
-        if(seatMap[pos_seat[0]][pos_seat[1]] != "O"){
+        if(!seatMap[pos_seat[0]][pos_seat[1]].equals("O")){
             
-            seatMap[pos_seat[0]][pos_seat[1]] = "0";
+            seatMap[pos_seat[0]][pos_seat[1]] = "O";
 
             printMap();
 
-            System.out.println("Release seat correctly");
+            System.out.println("Seat released successfully");
             System.out.println("Press Enter to return to main menu");
             scan.nextLine();
-        } else if (seatMap[pos_seat[0]][pos_seat[1]] == "O") {
+        } else if (seatMap[pos_seat[0]][pos_seat[1]].equals("O")) {
 
-            System.out.println("Free seat! Select other seat");
+            System.out.println("Seat is already free! Please choose another seat");
             System.out.println("Press Enter to return to main menu");
             scan.nextLine();
         }
@@ -153,8 +154,11 @@ public class SeatManager {
             }
 
         }
-
-        pos_seat[1] = seat - 1;
+        if(0 < seat && seat <= 6){
+            pos_seat[1] = seat - 1;
+        }else {
+            System.out.println("Invalid position! Please selected another position");
+        }
         return pos_seat;
 
     }
